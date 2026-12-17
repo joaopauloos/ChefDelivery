@@ -9,16 +9,14 @@ import SwiftUI
 
 struct OrderTypeGridView: View {
 
-    let orders = ["Restaurantes", "Farmácia", "Descontos", "Gourmet", "Mercados", "Pet", "Bebidas"]
-
     var body: some View {
         Grid {
             LazyHGrid(rows: [
                 GridItem(.fixed(100)),
                 GridItem(.fixed(100)),
             ]) {
-                ForEach(orders, id: \.self) { orderType in
-                    Text(orderType)
+                ForEach(ordersMock) { orderType in
+                        Text(orderType.name)
                 }
             }
         }
