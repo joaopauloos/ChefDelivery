@@ -9,16 +9,18 @@ import SwiftUI
 
 struct OrderTypeGridView: View {
 
+    var gridLayout: [GridItem] {
+        return Array(repeating: GridItem(.flexible(), spacing: 10), count: 2)
+    }
+
     var body: some View {
         Grid {
-            LazyHGrid(rows: [
-                GridItem(.fixed(100)),
-                GridItem(.fixed(100)),
-            ]) {
+            LazyHGrid(rows: gridLayout, spacing: 15) {
                 ForEach(ordersMock) { orderType in
-                        Text(orderType.name)
+                        OrderTypeView(orderType: orderType)
                 }
             }
+            .frame(height: 200)
         }
     }
 }
