@@ -20,6 +20,7 @@ struct CarouselTabView: View {
                 CarouselItemView(order: banner)
             }
         }
+        .frame(height: 280)
         .tabViewStyle(.page(indexDisplayMode: .always))
     }
 }

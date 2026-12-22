@@ -11,11 +11,12 @@ struct ContentView: View {
     var body: some View {
         VStack {
             NavigationBar()
-                .padding(.horizontal, 15)
+                .padding(20)
 
             ScrollView(.vertical, showsIndicators: false) {
-                VStack {
+                VStack(spacing: .zero) {
                     OrderTypeGridView()
+                    CarouselTabView()
                 }
             }
         }
